@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Designed for GitHub Pages: https://<username>.github.io/Achristmaslettertokiara/ -->
+  <title>A Christmas Letter to Kiara</title>
+
+  <!-- Google Fonts: UnifrakturMaguntia (ornate wax seal K), Great Vibes & Cormorant Garamond (romantic headings), Lora (readable letter body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & PALETTE
+       Romantic blush pink, cream, ivory white, and warm gold
+       ============================================================ */
+    :root {
+      --cream: #fffaf5;
+      --ivory: #fffdf9;
+      --blush: #fbe7ec;
+      --blush-deep: #f4cfd9;
+      --crimson: #9e223d;
+      --crimson-dark: #7a172d;
+      --gold: #d4af37;
+      --gold-light: #f6e29c;
+      --gold-dark: #9c7414;
+      --ink: #3c262c;
+      --ink-soft: #63444d;
+      --shadow-soft: 0 22px 52px rgba(122, 23, 45, 0.13);
+      --shadow-card: 0 10px 28px rgba(60, 38, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Lora", Georgia, serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.9), transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(244, 207, 217, 0.6), transparent 45%),
+        linear-gradient(165deg, var(--cream) 0%, var(--blush) 55%, #f7dce3 100%);
+      overflow-x: hidden;
+      line-height: 1.85;
+    }
+
+    /* Fixed Reading Progress Bar (top edge) */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.4);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .progress-track.visible {
+      opacity: 1;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), #c94b63, var(--gold));
+      border-radius: 0 4px 4px 0;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Ambient Falling Snow & Soft Warm Bokeh */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .snowflake {
+      position: absolute;
+      top: -18px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      0%   { transform: translateY(-20px) translateX(0) rotate(0deg); }
+      50%  { transform: translateY(50vh) translateX(16px) rotate(180deg); }
+      100% { transform: translateY(108vh) translateX(-12px) rotate(360deg); }
+    }
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 226, 156, 0.42) 0%, rgba(212, 175, 55, 0) 70%);
+      animation: floatBokeh ease-in-out infinite alternate;
+    }
+    @keyframes floatBokeh {
+      from { transform: translateY(0) scale(1); opacity: 0.35; }
+      to   { transform: translateY(-24px) scale(1.12); opacity: 0.72; }
+    }
+
+    /* Screen Visibility & Transitions */
+    .screen {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       SCREEN 1: INTERACTIVE 3D ENVELOPE
+       ============================================================ */
+    #envelope-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 48px;
+      text-align: center;
+    }
+    #envelope-screen.fade-out {
+      opacity: 0;
+      transform: translateY(-24px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .intro-header {
+      margin-bottom: 34px;
+      animation: fadeDown 0.9s ease both;
+    }
+    .intro-title {
+      font-family: "Great Vibes", "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3rem, 9.5vw, 4.7rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      background: linear-gradient(135deg, var(--crimson) 0%, #c6455d 55%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .intro-subtitle {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(0.84rem, 2.8vw, 0.96rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    /* 3D Envelope Stage */
+    .envelope-stage {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 386px;
+      margin: 0 auto 36px;
+      animation: fadeUp 1s ease 0.15s both;
+    }
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.46 / 1;
+      border-radius: 14px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 26px 52px rgba(122, 23, 45, 0.2), 0 4px 14px rgba(212, 175, 55, 0.2);
+    }
+    .envelope:hover {
+      transform: translateY(-6px) rotateX(4deg);
+    }
+
+    /* Back panel with subtle linen/cream gradient */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 2px, transparent 2px, transparent 6px),
+        linear-gradient(160deg, #fffdf9, #f7e4e9);
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      overflow: hidden;
+    }
+
+    /* Inner Letter Card Peeking Out During Open Animation */
+    .env-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 78%;
+      background: var(--ivory);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 8px;
+      box-shadow: 0 -4px 14px rgba(60, 38, 44, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      z-index: 2;
+    }
+    .env-letter-peek span {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--crimson);
+    }
+    .envelope.opening .env-letter-peek {
+      transform: translateY(-68%);
+    }
+
+    /* Side & Bottom Folded Flaps */
+    .env-front-folds {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-fold-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, #fff8f2 0%, #f5dde4 100%);
+      clip-path: polygon(0 0, 54% 52%, 0 100%);
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .env-fold-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(245deg, #fff8f2 0%, #f3d5de 100%);
+      clip-path: polygon(100% 0, 46% 52%, 100% 100%);
+    }
+    .env-fold-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fffaf6 0%, #f5dee5 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.45);
+    }
+
+    /* Delicate Inner Gold Trim */
+    .env-gold-trim {
+      position: absolute;
+      inset: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Hinged Top Flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      filter: drop-shadow(0 8px 12px rgba(122, 23, 45, 0.14));
+    }
+    .env-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #fff9f3 0%, #f4d4de 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 2px solid rgba(212, 175, 55, 0.65);
+      border-radius: 14px 14px 0 0;
+    }
+    .envelope.opening .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Gold-Shimmer Embossed Wax Seal with Strictly Centered Old-Fashioned "K" */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 28%, #fff8cf 0%, #edd376 24%, var(--gold) 58%, var(--gold-dark) 100%);
+      box-shadow:
+        0 8px 22px rgba(156, 116, 20, 0.44),
+        0 0 0 3px rgba(255, 246, 200, 0.58),
+        inset 0 2px 6px rgba(255, 255, 255, 0.78),
+        inset 0 -4px 8px rgba(120, 82, 10, 0.52);
+      transition: transform 0.45s ease, opacity 0.4s ease;
+      animation: sealGlow 3s ease-in-out infinite alternate;
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(112, 76, 10, 0.46);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
+    .wax-seal-letter {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: #5c3d06;
+      text-shadow: 0 1px 0 rgba(255, 248, 210, 0.85), 0 -1px 1px rgba(80, 50, 5, 0.42);
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      padding-top: 0;
+    }
+    @keyframes sealGlow {
+      from { box-shadow: 0 8px 20px rgba(156, 116, 20, 0.38), 0 0 18px rgba(246, 226, 156, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.75), inset 0 -4px 8px rgba(120, 82, 10, 0.5); }
+      to   { box-shadow: 0 10px 26px rgba(156, 116, 20, 0.52), 0 0 28px rgba(246, 226, 156, 0.78), inset 0 2px 6px rgba(255, 255, 255, 0.9), inset 0 -4px 8px rgba(120, 82, 10, 0.5); }
+    }
+    .envelope.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    /* Primary Open Button */
+    .open-btn {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: linear-gradient(135deg, var(--crimson) 0%, #bf3654 100%);
+      border: 1.5px solid rgba(246, 226, 156, 0.68);
+      border-radius: 999px;
+      padding: 15px 36px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(158, 34, 61, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 1s ease 0.25s both;
+    }
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(158, 34, 61, 0.4), 0 0 18px rgba(212, 175, 55, 0.36);
+    }
+    .open-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+    .tap-hint {
+      margin-top: 12px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      opacity: 0.8;
+      animation: fadeUp 1s ease 0.35s both;
+    }
+
+    /* ============================================================
+       SCREEN 2: BOUQUET & FULL LETTER
+       ============================================================ */
+    #letter-screen {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 16px 76px;
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    #letter-screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bouquet Showcase */
+    .bouquet-section {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .bouquet-svg {
+      width: min(340px, 90vw);
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      filter: drop-shadow(0 18px 26px rgba(122, 23, 45, 0.14));
+      animation: bouquetFloat 5s ease-in-out infinite alternate;
+    }
+    @keyframes bouquetFloat {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-6px); }
+    }
+
+    /* Romantic Letter Header */
+    .letter-header {
+      text-align: center;
+      margin: 6px 0 26px;
+    }
+    .letter-header h1 {
+      font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      font-size: clamp(2.1rem, 6.5vw, 3.1rem);
+      color: var(--crimson);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .letter-divider {
+      width: 100px;
+      height: 2px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 2px;
+    }
+
+    /* Main Ivory Letter Card */
+    .letter-card {
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 28px;
+      padding: clamp(26px, 5vw, 52px) clamp(22px, 5vw, 48px);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      pointer-events: none;
+    }
+
+    .letter-body p {
+      font-size: clamp(0.98rem, 2.6vw, 1.07rem);
+      color: var(--ink);
+      margin-bottom: 1.25em;
+    }
+    .letter-body p.warning-line {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--crimson);
+      background: rgba(251, 231, 236, 0.78);
+      border: 1px solid rgba(158, 34, 61, 0.16);
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 1.45em;
+    }
+
+    /* Three Interactive Wish Flip Cards */
+    .wishes-wrapper {
+      margin: 28px 0 32px;
+    }
+    .wishes-hint {
+      text-align: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 680px) {
+      .wishes-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .wish-card {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 225px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+    }
+    @media (min-width: 680px) {
+      .wish-card {
+        min-height: 295px;
+      }
+    }
+    .wish-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wish-card.flipped .wish-card-inner {
+      transform: rotateY(180deg);
+    }
+    .wish-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .wish-front {
+      background: linear-gradient(155deg, #fffdf9 0%, #fcebf0 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+    .wish-icon {
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    .wish-label {
+      font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .wish-tap {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: 0.8;
+    }
+    .wish-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #fff8f9 0%, #ffffff 100%);
+      border: 1.5px solid rgba(158, 34, 61, 0.28);
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+    .wish-back-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .wish-back p {
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--ink);
+      margin: 0 !important;
+    }
+
+    /* Sign-off */
+    .signoff-block {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      text-align: right;
+    }
+    .signoff {
+      font-family: "Great Vibes", "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 6vw, 2.75rem);
+      color: var(--crimson);
+      line-height: 1.25;
+    }
+
+    /* Subtle Bottom Close Envelope Button */
+    .back-link-wrap {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .back-btn {
+      background: transparent;
+      border: 1px solid rgba(158, 34, 61, 0.28);
+      color: var(--ink-soft);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Fixed Reading Progress Bar -->
+  <div class="progress-track" id="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Gentle Falling Snow & Warm Bokeh Layer -->
+  <div class="atmosphere" id="atmosphere" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       SCREEN 1: INTERACTIVE 3D ENVELOPE
+       ============================================================ -->
+  <section class="screen" id="envelope-screen" aria-label="Christmas Letter Envelope">
+    <header class="intro-header">
+      <h1 class="intro-title">Merry Christmas</h1>
+      <p class="intro-subtitle">For Kiara &middot; From Ackerman</p>
+    </header>
+
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter from Ackerman">
+        <div class="env-back"></div>
+        <div class="env-letter-peek">
+          <span>For Kiara</span>
+        </div>
+        <div class="env-front-folds">
+          <div class="env-fold-left"></div>
+          <div class="env-fold-right"></div>
+          <div class="env-fold-bottom"></div>
+        </div>
+        <div class="env-gold-trim"></div>
+        <div class="env-flap">
+          <div class="env-flap-shape"></div>
+        </div>
+        <div class="wax-seal" aria-hidden="true">
+          <span class="wax-seal-letter">K</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="open-btn" id="open-btn">Open the Letter</button>
+    <p class="tap-hint">Tap the seal or button to open</p>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 2: THE BOUQUET & FULL LETTER
+       ============================================================ -->
+  <main class="screen hidden" id="letter-screen" aria-label="Christmas Letter to Kiara">
+    <!-- Layered Pink, Cream & White Wrapped SVG Bouquet -->
+    <div class="bouquet-section">
+      <svg class="bouquet-svg" viewBox="0 0 360 360" role="img" aria-label="Floral bouquet with one white rose in the center, surrounded by red roses and outer white daisies, wrapped in layered pink, cream, and white florist paper tied with a white satin ribbon bow">
+        <defs>
+          <radialGradient id="whiteRoseGrad" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#fff8f5" />
+            <stop offset="100%" stop-color="#ead8d6" />
+          </radialGradient>
+          <radialGradient id="redRoseGrad" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#e14c69" />
+            <stop offset="55%" stop-color="#b4203d" />
+            <stop offset="100%" stop-color="#741126" />
+          </radialGradient>
+          <radialGradient id="daisyCenter" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffe785" />
+            <stop offset="100%" stop-color="#d89b1e" />
+          </radialGradient>
+          <linearGradient id="whiteRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#fff9f6" />
+            <stop offset="100%" stop-color="#f0e4e6" />
+          </linearGradient>
+          <linearGradient id="paperPinkBack" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbdce4" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#f0bccb" stop-opacity="0.92" />
+          </linearGradient>
+          <linearGradient id="paperCreamMid" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffaf2" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#f6e7d4" stop-opacity="0.92" />
+          </linearGradient>
+          <linearGradient id="paperWhiteFront" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="65%" stop-color="#fff9f8" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#f5e6ea" stop-opacity="0.96" />
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6a8870" />
+            <stop offset="100%" stop-color="#48634d" />
+          </linearGradient>
+
+          <!-- Reusable White Daisy -->
+          <g id="daisy">
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(40)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(80)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(120)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(160)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(200)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(240)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(280)" />
+            <ellipse cx="0" cy="-16" rx="5.8" ry="12" fill="#fffdf9" stroke="#eadce0" stroke-width="0.8" transform="rotate(320)" />
+            <circle cx="0" cy="0" r="8.2" fill="url(#daisyCenter)" />
+          </g>
+
+          <!-- Reusable Layered Red Rose -->
+          <g id="red-rose">
+            <circle cx="0" cy="0" r="24" fill="url(#redRoseGrad)" />
+            <path d="M-16,-6 C-12,-20 12,-20 16,-4 C20,10 6,20 -8,16 C-18,12 -20,2 -14,-8" fill="none" stroke="#f59ab0" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M-10,-4 C-6,-13 8,-12 10,-2 C12,6 2,12 -6,9 C-12,6 -12,-2 -5,-5" fill="none" stroke="#ffd2dd" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M-4,-2 C-2,-6 4,-6 4,-1 C4,3 -1,5 -4,2" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+          </g>
+        </defs>
+
+        <!-- Back Layer: Angled Blush Pink, Cream & White Wrapping Paper Wings -->
+        <g>
+          <path d="M180 288 L56 122 C44 102, 58 76, 82 78 L152 102 Z" fill="url(#paperPinkBack)" stroke="#e5b1c1" stroke-width="1.2" />
+          <path d="M180 288 L304 122 C316 102, 302 76, 278 78 L208 102 Z" fill="url(#paperPinkBack)" stroke="#e5b1c1" stroke-width="1.2" />
+          <path d="M180 286 L108 58 C122 36, 152 30, 180 34 C208 30, 238 36, 252 58 Z" fill="url(#paperCreamMid)" stroke="#ead6c0" stroke-width="1.2" />
+          <path d="M180 282 L88 104 C98 84, 128 80, 154 96 L180 112 L206 96 C232 80, 262 84, 272 104 Z" fill="#ffffff" fill-opacity="0.82" stroke="#f0e2e6" stroke-width="1" />
+        </g>
+
+        <!-- Stems & Soft Sage Leaves -->
+        <g>
+          <path d="M180 220 C165 255, 160 290, 152 340" stroke="url(#stemGrad)" stroke-width="7" fill="none" stroke-linecap="round" />
+          <path d="M180 220 C180 260, 180 292, 180 344" stroke="url(#stemGrad)" stroke-width="8" fill="none" stroke-linecap="round" />
+          <path d="M180 220 C195 255, 200 290, 208 340" stroke="url(#stemGrad)" stroke-width="7" fill="none" stroke-linecap="round" />
+          <path d="M150 210 C158 248, 166 285, 168 334" stroke="url(#stemGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M210 210 C202 248, 194 285, 192 334" stroke="url(#stemGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+
+          <ellipse cx="92" cy="186" rx="28" ry="13" fill="#739078" transform="rotate(-38 92 186)" />
+          <ellipse cx="268" cy="186" rx="28" ry="13" fill="#739078" transform="rotate(38 268 186)" />
+          <ellipse cx="106" cy="96" rx="24" ry="11" fill="#8ca890" transform="rotate(-135 106 96)" />
+          <ellipse cx="254" cy="96" rx="24" ry="11" fill="#8ca890" transform="rotate(135 254 96)" />
+          <ellipse cx="180" cy="48" rx="18" ry="9" fill="#8ca890" transform="rotate(-90 180 48)" />
+          <ellipse cx="132" cy="212" rx="22" ry="11" fill="#5e7a63" transform="rotate(24 132 212)" />
+          <ellipse cx="228" cy="212" rx="22" ry="11" fill="#5e7a63" transform="rotate(-24 228 212)" />
+        </g>
+
+        <!-- Outer Ring of White Daisies -->
+        <g>
+          <use href="#daisy" transform="translate(180 62) scale(0.95)" />
+          <use href="#daisy" transform="translate(242 84) scale(0.95)" />
+          <use href="#daisy" transform="translate(274 140) scale(0.98)" />
+          <use href="#daisy" transform="translate(248 198) scale(0.95)" />
+          <use href="#daisy" transform="translate(180 222) scale(0.98)" />
+          <use href="#daisy" transform="translate(112 198) scale(0.95)" />
+          <use href="#daisy" transform="translate(86 140) scale(0.98)" />
+          <use href="#daisy" transform="translate(118 84) scale(0.95)" />
+        </g>
+
+        <!-- Inner Ring of Red Roses -->
+        <g>
+          <use href="#red-rose" transform="translate(180 100) scale(1.04)" />
+          <use href="#red-rose" transform="translate(222 124) scale(1.02)" />
+          <use href="#red-rose" transform="translate(216 170) scale(1.04)" />
+          <use href="#red-rose" transform="translate(180 188) scale(1.02)" />
+          <use href="#red-rose" transform="translate(144 170) scale(1.04)" />
+          <use href="#red-rose" transform="translate(138 124) scale(1.02)" />
+        </g>
+
+        <!-- Exactly 1 White Rose in the Very Center -->
+        <g transform="translate(180 144)">
+          <circle cx="0" cy="0" r="29" fill="url(#whiteRoseGrad)" stroke="#e6d2d0" stroke-width="1.2" />
+          <path d="M-20,-7 C-16,-24 14,-24 20,-5 C24,12 8,24 -10,20 C-22,14 -24,2 -17,-10" fill="none" stroke="#dcc4c2" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M-12,-4 C-8,-16 10,-15 12,-2 C14,8 3,15 -7,11 C-14,7 -14,-3 -6,-6" fill="none" stroke="#d9bdbc" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M-5,-2 C-2,-7 5,-7 5,-1 C5,4 -1,6 -5,2" fill="none" stroke="#cdaead" stroke-width="1.4" stroke-linecap="round" />
+        </g>
+
+        <!-- Front Layer: Gathered Pink, Cream & White Wrapping Paper Cone -->
+        <g>
+          <path d="M180 296 L74 174 C98 192, 134 214, 174 234 L180 296 Z" fill="url(#paperPinkBack)" stroke="#e2afc0" stroke-width="1.1" />
+          <path d="M180 296 L286 174 C262 192, 226 214, 186 234 L180 296 Z" fill="url(#paperCreamMid)" stroke="#e6d2ba" stroke-width="1.1" />
+          <path d="M180 296 L112 204 C138 220, 162 232, 180 236 C198 232, 222 220, 248 204 Z" fill="url(#paperWhiteFront)" stroke="#e9dbe0" stroke-width="1.1" />
+          <path d="M158 292 L134 342 C156 348, 204 348, 226 342 L202 292 Z" fill="url(#paperPinkBack)" stroke="#e2afc0" stroke-width="1" />
+          <path d="M166 292 L152 344 C170 348, 190 348, 208 344 L194 292 Z" fill="url(#paperCreamMid)" opacity="0.85" />
+        </g>
+
+        <!-- White Satin Ribbon Bow -->
+        <g transform="translate(180 290)">
+          <path d="M-8 6 C-28 24, -44 46, -56 64 L-36 56 L-26 66 C-18 46, -10 26, -2 10 Z" fill="url(#whiteRibbonGrad)" stroke="#dfd0d4" stroke-width="1" />
+          <path d="M8 6 C28 24, 44 46, 56 64 L36 56 L26 66 C18 46, 10 26, 2 10 Z" fill="url(#whiteRibbonGrad)" stroke="#dfd0d4" stroke-width="1" />
+          <path d="M0 0 C-28 -24, -64 -16, -58 8 C-52 28, -22 18, 0 6 Z" fill="url(#whiteRibbonGrad)" stroke="#dfd0d4" stroke-width="1.1" />
+          <path d="M0 0 C28 -24, 64 -16, 58 8 C52 28, 22 18, 0 6 Z" fill="url(#whiteRibbonGrad)" stroke="#dfd0d4" stroke-width="1.1" />
+          <rect x="-13" y="-8" width="26" height="19" rx="7" fill="#ffffff" stroke="#dfd0d4" stroke-width="1.1" />
+        </g>
+      </svg>
+    </div>
+
+    <header class="letter-header">
+      <h1>Merry Christmas, Kiara! 🎄✨</h1>
+      <div class="letter-divider"></div>
+    </header>
+
+    <article class="letter-card">
+      <div class="letter-body">
+        <p class="warning-line">Warning: Long message ahead! 😂</p>
+
+        <p>You’ve been the highlight of my 2026, and I’ll always be grateful for that. I genuinely wish you all the beautiful and good things life has to offer.</p>
+
+        <p>Actually, there's something I haven't told you. I was supposed to travel to Nepal last October to hike the Annapurna, but unfortunately, I got sick and wasn't able to train or prepare properly. So instead, I went hiking in Vietnam. I'm still happy, though, because even if I didn't make it to Nepal, I got to meet a Thai-Nepali girl who became one of the unexpected highlights of my year. I guess life has its own way of giving us beautiful surprises.</p>
+
+        <p>And speaking of beautiful things, I have three little wishes for you.</p>
+
+        <!-- Three Interactive Wish Flip Cards -->
+        <div class="wishes-wrapper">
+          <div class="wishes-hint">Tap each card to reveal a wish</div>
+          <div class="wishes-grid">
+            <button type="button" class="wish-card" aria-label="Reveal Wish I">
+              <div class="wish-card-inner">
+                <div class="wish-face wish-front">
+                  <div class="wish-icon">✦</div>
+                  <div class="wish-label">Wish I</div>
+                  <div class="wish-tap">Tap to reveal</div>
+                </div>
+                <div class="wish-face wish-back">
+                  <div class="wish-back-title">Wish I</div>
+                  <p>May you never lose the spark in you.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="wish-card" aria-label="Reveal Wish II">
+              <div class="wish-card-inner">
+                <div class="wish-face wish-front">
+                  <div class="wish-icon">✧</div>
+                  <div class="wish-label">Wish II</div>
+                  <div class="wish-tap">Tap to reveal</div>
+                </div>
+                <div class="wish-face wish-back">
+                  <div class="wish-back-title">Wish II</div>
+                  <p>May you always protect your energy and your peace.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="wish-card" aria-label="Reveal Wish III">
+              <div class="wish-card-inner">
+                <div class="wish-face wish-front">
+                  <div class="wish-icon">✦</div>
+                  <div class="wish-label">Wish III</div>
+                  <div class="wish-tap">Tap to reveal</div>
+                </div>
+                <div class="wish-face wish-back">
+                  <div class="wish-back-title">Wish III</div>
+                  <p>And may you finish your education, no matter how long it takes, and one day become the PhD you've dreamed of being. I hope you never give up on that dream. I really want to see a Dr. Kiara in International Relations someday! 🤞</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <p>Also, I know you're a strong, independent, and hardworking woman, and those are some of the things I admire most about you. But you're precious to me, too, and sometimes I just want to baby you a little. That's why I'd love to make you feel extra special on one of your important days, like your graduation. So, can you let me celebrate that milestone with you, mai? I'd genuinely love to.</p>
+
+        <p>And don't worry, I promise I'll keep things simple this time. I know you've said there's no need to get you anything, and I respect that. I just enjoy making you happy, but I never want my gestures to make you uncomfortable. Your comfort matters more.</p>
+
+        <p>There's also something I haven't properly told you. I was genuinely happy seeing you wear the swan necklace, especially when I noticed you'd worn it more than once. Honestly, I was already happy just seeing you wear it that first time. Giving gifts has always been my main love language. It's how I naturally express affection. I enjoy choosing something meaningful, putting thought into the little details, and seeing someone use or appreciate what I've given them. So seeing you wear something I carefully chose means more to me than you probably realize. I know gifts aren't your main love language, which makes me appreciate those little moments even more. Thank you for that.</p>
+
+        <p>I also know that your love language is more about actions, and I want to make an effort to express my care in ways that resonate with you, too. I don't want my gestures to be limited to gifts and words. I want my actions to reflect the kindness I intend to show. You often tell me how kind I am to you, but I haven't told you enough that you're kind to me, too. I notice it, I appreciate it, and I'm genuinely grateful for you.</p>
+
+        <p>And one more thing: I don't think I'll say goodbye to you anymore. Somehow, goodbye sounds too much like an ending, and I don't want that. I'd rather say "see you later" because it feels more hopeful, like there's always something ahead of us to look forward to. I like the thought of that.</p>
+
+        <p>So, that's all from me for now. Merry Christmas again. And see you later, Kiara.</p>
+      </div>
+
+      <div class="signoff-block">
+        <div class="signoff">With love, Ackerman</div>
+      </div>
+    </article>
+
+    <div class="back-link-wrap">
+      <button type="button" class="back-btn" id="back-btn">Close Envelope</button>
+    </div>
+  </main>
+
+  <script>
+    // --- Ambient Falling Snow & Warm Bokeh ---
+    (function initAtmosphere() {
+      const container = document.getElementById("atmosphere");
+      const flakeCount = 28;
+      for (let i = 0; i < flakeCount; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = i % 4 === 0 ? "✧" : "❄";
+        flake.style.left = `${(i * 3.7 + Math.random() * 2) % 100}%`;
+        flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+        flake.style.opacity = `${0.4 + (i % 5) * 0.12}`;
+        flake.style.animationDuration = `${8 + (i % 7) * 1.4}s`;
+        flake.style.animationDelay = `${-(i % 9) * 1.3}s`;
+        container.appendChild(flake);
+      }
+
+      const bokehSpots = [
+        { left: "10%", top: "18%", size: "120px", dur: "6s" },
+        { left: "78%", top: "14%", size: "150px", dur: "7.5s" },
+        { left: "22%", top: "74%", size: "130px", dur: "8s" },
+        { left: "82%", top: "68%", size: "110px", dur: "6.5s" }
+      ];
+      bokehSpots.forEach((spot, idx) => {
+        const orb = document.createElement("div");
+        orb.className = "bokeh";
+        orb.style.left = spot.left;
+        orb.style.top = spot.top;
+        orb.style.width = spot.size;
+        orb.style.height = spot.size;
+        orb.style.animationDuration = spot.dur;
+        orb.style.animationDelay = `${idx * -1.4}s`;
+        container.appendChild(orb);
+      });
+    })();
+
+    // --- Screen Transitions: Envelope <-> Letter ---
+    const envelopeScreen = document.getElementById("envelope-screen");
+    const letterScreen = document.getElementById("letter-screen");
+    const envelope = document.getElementById("envelope");
+    const openBtn = document.getElementById("open-btn");
+    const backBtn = document.getElementById("back-btn");
+    const progressTrack = document.getElementById("progress-track");
+    const progressBar = document.getElementById("progress-bar");
+
+    let isTransitioning = false;
+
+    function openLetter() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      envelope.classList.add("opening");
+      setTimeout(() => {
+        envelopeScreen.classList.add("fade-out");
+      }, 650);
+
+      setTimeout(() => {
+        envelopeScreen.classList.add("hidden");
+        letterScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "auto" });
+        progressTrack.classList.add("visible");
+        requestAnimationFrame(() => {
+          letterScreen.classList.add("visible");
+          updateProgress();
+        });
+        isTransitioning = false;
+      }, 1250);
+    }
+
+    function closeEnvelope() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      letterScreen.classList.remove("visible");
+      progressTrack.classList.remove("visible");
+      progressBar.style.width = "0%";
+
+      setTimeout(() => {
+        letterScreen.classList.add("hidden");
+        envelope.classList.remove("opening");
+        envelopeScreen.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          envelopeScreen.classList.remove("fade-out");
+        });
+        isTransitioning = false;
+      }, 500);
+    }
+
+    openBtn.addEventListener("click", openLetter);
+    envelope.addEventListener("click", openLetter);
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLetter();
+      }
+    });
+    backBtn.addEventListener("click", closeEnvelope);
+
+    // --- Interactive Wish Flip Cards ---
+    document.querySelectorAll(".wish-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+      });
+    });
+
+    // --- Fixed Reading Progress Bar ---
+    function updateProgress() {
+      if (letterScreen.classList.contains("hidden")) {
+        progressBar.style.width = "0%";
+        return;
+      }
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = `${percent}%`;
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+  </script>
+</body>
+</html>
